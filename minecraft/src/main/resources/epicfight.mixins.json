@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.yesman.epicfight.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "client.MixinLivingEntityRenderer",
+    "client.MixinLivingEntityRenderState"
+  ],
+  "mixins": [
+    "client.MixinLevelRenderer",
+    "client.MixinPlayer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

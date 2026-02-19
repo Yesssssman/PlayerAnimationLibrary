@@ -1,5 +1,6 @@
 package com.zigythebird.playeranim;
 
+import com.yesman.epicfight.core.EpicFight;
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.animation.keyframe.event.builtin.AutoPlayingSoundKeyframeHandler;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
@@ -27,5 +28,6 @@ public abstract class PlayerAnimLibMod extends PlayerAnimLib {
                 MolangQueries.setDefaultQueryValues(queryBinding)
         );
         CustomKeyFrameEvents.SOUND_KEYFRAME_EVENT.register(new AutoPlayingSoundKeyframeHandler());
+        EpicFight.onModClassConstructor();
     }
 }

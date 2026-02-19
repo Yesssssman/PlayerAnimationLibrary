@@ -27,6 +27,10 @@ package com.zigythebird.playeranim.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.yesman.epicfight.asset.instance.Armatures;
+import com.yesman.epicfight.compat.PALCompat;
+import com.yesman.epicfight.core.asset.animation.Pose;
+import com.yesman.epicfight.mixinaccessor.client.LivingEntityRenderStateAccessor;
 import com.zigythebird.playeranim.accessors.IAvatarAnimationState;
 import com.zigythebird.playeranim.accessors.IBoneUpdater;
 import com.zigythebird.playeranim.animation.AvatarAnimManager;
@@ -101,6 +105,11 @@ public class PlayerModelMixin extends HumanoidModel<AvatarRenderState> implement
             }
         } else {
             pal$resetAll(null);
+        }
+
+        if (avatarRenderState instanceof LivingEntityRenderStateAccessor livingEntityRenderStateAccessor) {
+            Pose pose = livingEntityRenderStateAccessor.epicfight$getPose();
+            if (pose != null) PALCompat.portAnimation(pal$head, pal$torso, pal$rightArm, pal$leftArm, pal$rightLeg, pal$leftLeg, (PlayerModel)(Object)this, pose, Armatures.HUMANOID);
         }
     }
 

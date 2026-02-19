@@ -22,7 +22,8 @@
     ]
   },
   "mixins": [
-    "player_animation_library.mixins.json"
+    "player_animation_library.mixins.json",
+    "epicfight.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.4",
